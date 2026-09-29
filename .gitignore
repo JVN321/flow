@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.npm
+.eslintcache
+
+# Logs & OS
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Data Cache
+data/raw/*.osm
+data/raw/*.pbf
+# Report sources and LaTeX artifacts are intentionally excluded from this repository
+/report/
+/figures
+/.latexmkrc
+/UrbanFlow_Report.pdf
+*.tex
+*.aux
+*.synctex.gz
+*.fdb_latexmk
