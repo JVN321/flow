@@ -32,12 +32,21 @@ Thumbs.db
 cache/
 data/raw/*.osm
 data/raw/*.pbf
+
+# LaTeX Build Artifacts
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.toc
+*.lof
+*.lot
+*.out
+missfont.log
 # Report sources and LaTeX artifacts are intentionally excluded from this repository
 /report/
 /figures
 /.latexmkrc
 /UrbanFlow_Report.pdf
 *.tex
-*.aux
-*.synctex.gz
-*.fdb_latexmk
