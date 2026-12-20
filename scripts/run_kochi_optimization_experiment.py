@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/env python3
 """
 UrbanFlow Kochi Optimization Experiment Runner
 Executes MSA simulation on the extracted Kochi, Kerala road network and identifies

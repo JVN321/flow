@@ -1,0 +1,109 @@
+{
+  "generated_by": "scripts/reproduce_poc.py",
+  "conditions": {
+    "graph_id": "kochi_central",
+    "graph_name": "Kochi Central Road Network (OpenStreetMap)",
+    "nodes": 490,
+    "directed_links": 1200,
+    "od_corridors": 14,
+    "baseline_demand_vph": 27300.0,
+    "demand_multiplier": 2.0,
+    "simulated_demand_vph": 54600.0,
+    "config": {
+      "algorithm": "msa",
+      "max_iterations": 30,
+      "convergence_tolerance": 0.001,
+      "default_alpha": 0.15,
+      "default_beta": 4.0,
+      "cost_model": "bpr"
+    },
+    "optimizer_candidates_evaluated": 20,
+    "optimizer_min_savings_pct": 0.5,
+    "converged_at_30_iterations": false
+  },
+  "baseline": {
+    "avg_travel_time_mins": 77.07,
+    "avg_network_speed_kmh": 35.7,
+    "total_travel_time_hours": 70136.51,
+    "severely_congested_edges_count": 295,
+    "iterations_run": 30
+  },
+  "optimizer": {
+    "recommendations_count": 14,
+    "oneway_recommendations": 9,
+    "widening_recommendations": 5,
+    "projected_overall_improvement_pct": 30.65,
+    "top_recommendations": [
+      {
+        "rank": 1,
+        "type": "MAKE_ONE_WAY",
+        "edge_id": "kochi_e_1048",
+        "edge_name": "Road 1048",
+        "reduction_pct": 20.35,
+        "avg_travel_time_after_mins": 61.39
+      },
+      {
+        "rank": 2,
+        "type": "MAKE_ONE_WAY",
+        "edge_id": "kochi_e_509",
+        "edge_name": "Lakeshore-Madavana Service Road",
+        "reduction_pct": 10.0,
+        "avg_travel_time_after_mins": 69.36
+      },
+      {
+        "rank": 3,
+        "type": "WIDEN_ROAD",
+        "edge_id": "kochi_e_1018",
+        "edge_name": "Mahatma Gandhi Road",
+        "reduction_pct": 9.23,
+        "avg_travel_time_after_mins": 69.96
+      },
+      {
+        "rank": 4,
+        "type": "WIDEN_ROAD",
+        "edge_id": "kochi_e_523",
+        "edge_name": "Road 523",
+        "reduction_pct": 5.02,
+        "avg_travel_time_after_mins": 73.2
+      },
+      {
+        "rank": 5,
+        "type": "MAKE_ONE_WAY",
+        "edge_id": "kochi_e_175",
+        "edge_name": "Jew Street",
+        "reduction_pct": 4.77,
+        "avg_travel_time_after_mins": 73.39
+      }
+    ]
+  },
+  "scenarios": {
+    "one_way_only": {
+      "avg_travel_time_mins": 52.22,
+      "change_pct": -32.24,
+      "avg_network_speed_kmh": 36.2,
+      "severely_congested_edges_count": 276,
+      "actions_applied": 9
+    },
+    "widenings_only": {
+      "avg_travel_time_mins": 64.91,
+      "change_pct": -15.78,
+      "avg_network_speed_kmh": 36.0,
+      "severely_congested_edges_count": 300,
+      "actions_applied": 5
+    },
+    "combined": {
+      "avg_travel_time_mins": 45.86,
+      "change_pct": -40.5,
+      "avg_network_speed_kmh": 36.3,
+      "severely_congested_edges_count": 264,
+      "actions_applied": 14
+    }
+  },
+  "limitations": [
+    "Static deterministic user equilibrium; OD demand is synthetic (gravity/hub model), not calibrated to field counts.",
+    "BPR alpha=0.15, beta=4.0 and IRC:106 road-class capacity heuristics are defaults, not surveyed values.",
+    "Results are congestion/travel-time proxies, not crash counts; field validation is required.",
+    "One-way conversions can shift flow to parallel streets (widen-only scenario shows 295 -> 300 congested links) and need a safety audit.",
+    "Demo configuration is capped at 30 MSA iterations; convergence flag was false at 30 iterations."
+  ]
+}
